@@ -1,0 +1,29 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/nhatro_db}
+    username: ${POSTGRES_USERNAME:postgres}
+    password: ${POSTGRES_PASSWORD:password}
+    hikari:
+      max-lifetime: 300000       # 5 phút — đóng connection sau 5 phút không dùng
+      idle-timeout: 60000        # 1 phút — connection "nhàn rỗi" bị đóng sau 1 phút
+      validation-timeout: 5000   # 5 giây — timeout khi validate connection còn sống không
+      minimum-idle: 5            # Giữ ít nhất 5 connection trong pool
+      maximum-pool-size: 20      # Tối đa 20 connection đồng thời
+
+  jpa:
+    show-sql: true               # In SQL ra console khi dev
+    hibernate:
+      ddl-auto: update           # Tự động update schema DB, KHÔNG xóa data
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true         # SQL in ra dễ đọc hơn
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

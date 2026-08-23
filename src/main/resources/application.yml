@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: nha-tro-service
+  profiles:
+    active: @spring.profiles.active@
+management:
+  endpoints:
+    web:
+      exposure:
+        include: 'health,info,prometheus'  # ✅ KHÔNG expose '*' như dự án cũ — an toàn hơn
+
+logging:
+  level:
+    root: INFO
+    web: DEBUG  # dev mode, thấy request logs
