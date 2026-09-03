@@ -9,7 +9,7 @@ public interface InvoiceService {
     InvoiceResponse findById(Long id);
     Long create(InvoiceCreationRequest request);       // Tạo hóa đơn mới
     void recordPayment(Long invoiceId, java.math.BigDecimal amount,
-                       vn.daijava.common.PaymentMethod method, String notes);
+                       daijava.common.PaymentMethod method, String notes);
     List<InvoiceResponse> findByContractId(Long contractId);
     List<InvoiceResponse> findUnpaidByBuilding(Long buildingId);
 }
