@@ -11,7 +11,7 @@ import daijava.controller.response.InvoiceResponse;
 import daijava.exception.*;
 import daijava.model.*;
 import daijava.repository.*;
-import daijava.service.InvoiceService;
+import vn.daijava.service.InvoiceService;
 
 import java.math.BigDecimal;
 import java.util.Calendar;
